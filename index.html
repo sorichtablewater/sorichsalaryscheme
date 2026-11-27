@@ -1,345 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10264a"><title>Vanessa’s TutorNest | Home Lesson Manager</title>
+<style>
+:root{--n:#10264a;--b:#2563eb;--g:#16834b;--o:#c77712;--r:#c83232;--bg:#f3f6fb;--line:#e5eaf2;--muted:#64748b}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Arial,sans-serif;color:#17253d}button,input,select{font:inherit}button{border:0;border-radius:9px;padding:10px 13px;cursor:pointer;font-weight:650}.primary{background:var(--n);color:white}.secondary{background:#edf2fa;color:var(--n)}.danger{background:#ffebeb;color:var(--r)}.app{display:flex;min-height:100vh}.side{width:235px;background:var(--n);color:white;padding:22px 14px;display:flex;flex-direction:column;gap:22px}.brand{font-size:18px;font-weight:800;padding:8px;line-height:1.25}.brand small{display:block;color:#b9c9e0;font-size:10px;margin-top:6px;letter-spacing:1.2px;font-weight:600}.brand .tutorname{display:block;color:#fff;font-size:12px;margin-top:8px;font-weight:600;letter-spacing:.5px}.topbrand{display:flex;align-items:center;gap:10px;margin-bottom:5px}.topbrand .mark{width:38px;height:38px;border-radius:12px;background:#e8efff;color:var(--n);display:grid;place-items:center;font-weight:900;font-size:19px}.topbrand .brandline{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#64748b}.topbrand .appname{font-size:15px;font-weight:800;color:var(--n);margin-top:2px}.nav{display:grid;gap:6px}.nav button{background:none;color:#dce6f4;text-align:left}.nav button.active,.nav button:hover{background:#ffffff20;color:white}.side footer{margin-top:auto;color:#b9c9e0;font-size:11px}.main{padding:25px;flex:1;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.top h1{margin:0;color:var(--n);font-size:25px}.muted{color:var(--muted)}.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 6px 20px #10264a0a}.metric .label{font-size:12px;color:var(--muted)}.metric strong{display:block;color:var(--n);font-size:22px;margin:9px 0}.metric.green strong{color:var(--g)}.metric.orange strong{color:var(--o)}.metric.red strong{color:var(--r)}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel{margin-bottom:14px;min-width:0}.panel h2{font-size:16px;color:var(--n);margin:0 0 14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:12px}th{color:var(--muted);font-size:10px;text-transform:uppercase;background:#f8fafd}.name{font-weight:bold;color:var(--n);cursor:pointer}.badge{padding:5px 8px;border-radius:30px;font-size:10px;font-weight:bold;white-space:nowrap}.Paid,.Completed{background:#e7f7ee;color:var(--g)}.Pending,.Scheduled,.Rescheduled{background:#fff4df;color:var(--o)}.Overdue,.Cancelled{background:#ffebeb;color:var(--r)}.Inactive{background:#edf2fa;color:#53647d}.empty{text-align:center;padding:25px;color:var(--muted)}.toolbar,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar input,.toolbar select,.field input,.field select{padding:10px;border:1px solid #d8e0ec;border-radius:8px;background:white}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:bold;color:#40516b}.field input,.field select{width:100%}.full{grid-column:1/-1}.days{display:flex;gap:8px;flex-wrap:wrap}.days label{padding:8px;background:#f3f6fb;border-radius:8px;font-size:12px}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.notice{padding:11px;background:#eef5ff;border:1px solid #d7e6ff;border-radius:9px;color:#294b7c;font-size:12px;line-height:1.5;margin:12px 0}.reminder{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.bar{display:grid;grid-template-columns:55px 1fr 92px;gap:8px;align-items:center;margin:13px 0;font-size:11px}.track{height:9px;background:#edf2fa;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--b)}.modal{display:none;position:fixed;inset:0;background:#07152bcc;z-index:10;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.box{background:white;width:min(740px,100%);max-height:92vh;overflow:auto;border-radius:15px;padding:20px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modalhead h2{margin:0;color:var(--n)}.close{background:#edf2fa}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat{background:#f4f7fb;padding:11px;border-radius:9px}.stat small{display:block;color:var(--muted)}.stat b{display:block;color:var(--n);margin-top:5px}.small{padding:7px 9px;font-size:11px}
+.ticker{overflow:hidden;background:#10264a;color:#fff;padding:11px 0;font-weight:700;white-space:nowrap}.ticker div{display:inline-block;padding-left:100%;animation:roll 28s linear infinite}@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-100%)}}textarea{font:inherit}@media(prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:12px}}@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.side{width:100%;padding:10px}.brand{padding:4px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px;font-size:12px}.side footer{display:none}.main{padding:15px 11px}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:22px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.metric{padding:12px}.metric strong{font-size:18px}}
+</style></head><body>
+<div class="app"><aside class="side"><div class="brand">VANESSA’S TUTORNEST<small>HOME LESSON MANAGER</small><span class="tutorname">Tutor: Vanessa</span></div><nav class="nav">
+<button class="active" data-page="dashboard">▦ Dashboard</button><button data-page="students">♙ Students</button><button data-page="lessons">▣ Lessons</button><button data-page="payments">₦ Payments</button><button data-page="reports">▤ Earnings & Reports</button><button data-page="study">✦ Study Assistant</button><button data-page="settings">⚙ Backup & Settings</button></nav><footer>Vanessa’s teaching business, organised.<br>All amounts in Nigerian Naira.</footer></aside>
+<main class="main"><header class="top"><div><div class="topbrand"><div class="mark">V</div><div><div class="brandline">VANESSA’S TUTORNEST</div><div class="appname">Home Lesson Management</div></div></div><h1 id="title">Dashboard</h1><p class="muted" id="today"></p></div><div class="actions"><button class="secondary" onclick="backup()">↓ Backup</button><button class="primary" onclick="studentForm()">＋ Add Student</button></div></header>
+<section id="p-dashboard" class="page active"><div class="cards" id="dashCards"></div><div class="grid"><div class="panel"><div class="panelhead"><h2>Payment reminders</h2><span id="alertCount" class="muted"></span></div><div id="reminders"></div></div><div class="panel"><h2>Monthly lesson earnings</h2><div id="dashChart"></div></div></div><div class="panel"><div class="panelhead"><h2>Student overview</h2><button class="secondary small" onclick="page('students')">View all</button></div><div id="dashStudents"></div></div></section>
+<section id="p-students" class="page"><div class="panel"><div class="panelhead"><h2>Student records</h2><button class="primary small" onclick="studentForm()">＋ Add student</button></div><div class="toolbar" style="margin-bottom:12px"><input id="studentSearch" placeholder="Search student or parent" oninput="renderStudents()"><select id="studentFilter" onchange="renderStudents()"><option value="all">All students</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div><div id="studentsTable"></div></div></section>
+<section id="p-lessons" class="page"><div class="panel"><div class="panelhead"><h2>Lesson register</h2><button class="primary small" onclick="lessonForm()">＋ Add lesson</button></div><div class="toolbar" style="margin-bottom:12px"><select id="lessonStudentFilter" onchange="renderLessons()"><option value="all">All students</option></select><select id="lessonStatusFilter" onchange="renderLessons()"><option value="all">All statuses</option><option>Scheduled</option><option>Completed</option><option>Cancelled</option><option>Rescheduled</option></select></div><div class="notice">Only lessons marked Completed add to accumulated earnings. Per-lesson value = monthly fee ÷ (lessons per week × 4.33).</div><div id="lessonsTable"></div></div></section>
+<section id="p-payments" class="page"><div class="cards" id="paymentCards"></div><div class="panel"><h2>Record a payment</h2><form id="paymentForm"><div class="formgrid"><div class="field"><label>Student *</label><select id="payStudent" required></select></div><div class="field"><label>Amount received (₦) *</label><input id="payAmount" type="number" min="1" step=".01" required></div><div class="field"><label>Date received *</label><input id="payDate" type="date" required></div><div class="field"><label>Payment method</label><select id="payMethod"><option>Cash</option><option>Bank transfer</option><option>POS</option><option>Other</option></select></div><div class="field full"><label>Note / reference</label><input id="payNote"></div></div><div class="formactions"><button class="primary">Save payment</button></div></form></div><div class="panel"><h2>Payment history</h2><input id="paymentSearch" placeholder="Search student" oninput="renderPayments()"><div id="paymentsTable" style="margin-top:12px"></div></div></section>
+<section id="p-reports" class="page"><div class="cards" id="reportCards"></div><div class="grid"><div class="panel"><h2>Last 6 months' earnings</h2><div id="earningsChart"></div></div><div class="panel"><h2>Income summary</h2><div id="incomeSummary"></div></div></div><div class="panel"><div class="panelhead"><h2>Completed lesson earnings</h2><button class="secondary small" onclick="printReport()">Print report</button></div><div id="earningsTable"></div></div></section>
+<section id="p-study" class="page">
+<div class="panel"><div class="panelhead"><h2>Study Assistant & Topic Library</h2><button class="secondary small" onclick="printTopic()">Print topic</button></div>
+<p class="muted">Choose a class and subject, then search the built-in starter library. This is a starter library, not a complete official NERDC curriculum. For topics not included, the app explains that live AI generation needs a configured online AI service; it does not redirect to ChatGPT.</p>
+<div class="formgrid"><div class="field"><label>Class / level</label><select id="topicClass" onchange="topicSubjects()"></select></div><div class="field"><label>Subject</label><select id="topicSubject"></select></div><div class="field"><label>Term</label><select id="topicTerm"><option>All terms</option><option>First Term</option><option>Second Term</option><option>Third Term</option></select></div><div class="field"><label>Topic to search</label><input id="topicQuery" placeholder="e.g. Ratio, Nouns, Photosynthesis"></div></div>
+<div class="actions" style="margin-top:12px"><button class="primary" onclick="searchTopic()">Search topic</button><button class="secondary" onclick="browseTopics()">Browse library</button><button class="secondary" onclick="showTopicForm()">＋ Add personal topic</button></div><div id="topicResult" style="margin-top:14px"></div></div>
+<div class="panel"><div class="grid"><div><h2>Favourite topics</h2><div id="topicFavourites"></div></div><div><h2>Recently viewed</h2><div id="topicHistory"></div></div></div></div>
+<div class="panel" id="personalTopicPanel" style="display:none"><h2>Add / edit personal topic</h2><form id="personalTopicForm"><input type="hidden" id="personalTopicId"><div class="formgrid"><div class="field"><label>Class</label><select id="personalClass"></select></div><div class="field"><label>Subject</label><input id="personalSubject" required></div><div class="field"><label>Topic title</label><input id="personalTitle" required></div><div class="field"><label>Term</label><select id="personalTerm"><option>First Term</option><option>Second Term</option><option>Third Term</option></select></div><div class="field full"><label>Explanation / lesson notes</label><textarea id="personalExplanation" required rows="4" style="width:100%;padding:10px;border:1px solid #d8e0ec;border-radius:8px"></textarea></div><div class="field full"><label>Important points</label><textarea id="personalPoints" rows="2" style="width:100%;padding:10px;border:1px solid #d8e0ec;border-radius:8px"></textarea></div><div class="field full"><label>Classwork questions</label><textarea id="personalClasswork" rows="2" style="width:100%;padding:10px;border:1px solid #d8e0ec;border-radius:8px"></textarea></div><div class="field full"><label>Assignment questions</label><textarea id="personalAssignment" rows="2" style="width:100%;padding:10px;border:1px solid #d8e0ec;border-radius:8px"></textarea></div><div class="field full"><label>Answers / marking guide</label><textarea id="personalAnswers" rows="2" style="width:100%;padding:10px;border:1px solid #d8e0ec;border-radius:8px"></textarea></div></div><div class="formactions"><button type="button" class="secondary" onclick="hideTopicForm()">Cancel</button><button class="primary">Save topic</button></div></form></div></section>
+<section id="p-settings" class="page"><div class="panel"><h2>Backup & restore</h2><p class="muted">Records are saved in this browser on this device. Download backups regularly to protect your data.</p><div class="actions"><button class="primary" onclick="backup()">Download backup</button><label class="secondary" style="padding:10px;border-radius:8px;cursor:pointer">Restore backup<input type="file" id="restoreFile" accept="application/json" hidden onchange="restore(event)"></label></div><div class="notice">Clearing browser site data may erase records that have not been backed up. Use the same browser and device to access saved records.</div></div><div class="panel"><h2>How the calculations work</h2><p class="muted" style="line-height:1.7"><b>Payment cycle:</b> Your student's start date sets the monthly anniversary. The current cycle begins on the latest anniversary on or before today and ends on the next anniversary. If a month has fewer days, the due date is its last day.<br><b>Outstanding:</b> Monthly fee minus payments recorded in the current cycle (minimum ₦0).<br><b>Lesson earnings:</b> Monthly fee ÷ (lessons per week × 4.33), added only when a lesson is marked Completed.<br><b>Expected monthly income:</b> Sum of active students' monthly fees.</p></div><div class="panel"><h2>Danger zone</h2><p class="muted">Permanently erase all records in this browser.</p><button class="danger" onclick="clearData()">Delete all data</button></div></section>
+</main></div>
+<div class="ticker" aria-label="Educational motivation"><div>Learn with Confidence ✦ Every Lesson Counts ✦ Small Steps Today, Brighter Results Tomorrow ✦ Excellence Begins with Curiosity ✦</div></div>
+<div class="modal" id="studentModal"><div class="box"><div class="modalhead"><h2 id="studentModalTitle">Add student</h2><button class="close" onclick="closeM('studentModal')">✕</button></div><form id="studentForm"><input id="sid" type="hidden"><div class="formgrid">
+<div class="field"><label>Student's name *</label><input id="sname" required></div><div class="field"><label>Parent / guardian's name *</label><input id="sparent" required></div><div class="field"><label>Parent's phone *</label><input id="sphone" type="tel" required></div><div class="field"><label>Home address</label><input id="saddress"></div><div class="field"><label>Date lessons started *</label><input id="sstart" type="date" required></div><div class="field"><label>Monthly lesson fee (₦) *</label><input id="sfee" type="number" min="0" step=".01" required></div><div class="field"><label>Lessons per week *</label><select id="sfreq"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div><div class="field full"><label>Teaching days *</label><div class="days" id="dayChoices"></div></div><div class="field"><label>Status</label><select id="sactive"><option value="true">Active</option><option value="false">Inactive</option></select></div><div class="field"><label>Additional note</label><input id="snote"></div></div><div class="formactions"><button type="button" class="secondary" onclick="closeM('studentModal')">Cancel</button><button class="primary">Save student</button></div></form></div></div>
+<div class="modal" id="lessonModal"><div class="box"><div class="modalhead"><h2 id="lessonModalTitle">Add lesson</h2><button class="close" onclick="closeM('lessonModal')">✕</button></div><form id="lessonForm"><input id="lid" type="hidden"><div class="formgrid"><div class="field"><label>Student *</label><select id="lstudent" required></select></div><div class="field"><label>Lesson date *</label><input id="ldate" type="date" required></div><div class="field"><label>Lesson time</label><input id="ltime" type="time"></div><div class="field"><label>Subject</label><input id="lsubject" placeholder="e.g. Mathematics"></div><div class="field"><label>Status</label><select id="lstatus"><option>Scheduled</option><option>Completed</option><option>Cancelled</option><option>Rescheduled</option></select></div><div class="field"><label>Note</label><input id="lnote"></div></div><div class="notice" id="lessonRateInfo">Only completed lessons earn income.</div><div class="formactions"><button type="button" class="secondary" onclick="closeM('lessonModal')">Cancel</button><button class="primary">Save lesson</button></div></form></div></div>
+<div class="modal" id="profileModal"><div class="box"><div class="modalhead"><h2 id="profileTitle">Student profile</h2><button class="close" onclick="closeM('profileModal')">✕</button></div><div id="profileContent"></div></div></div>
+<script>
+const KEY='homeLessonTracker_v1',DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];let db={students:[],lessons:[],payments:[],topics:[],topicFavourites:[],topicHistory:[],assignments:[]};const $=x=>document.getElementById(x),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),today=()=>{let d=new Date();d.setHours(0,0,0,0);return d},ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,pd=s=>{if(!s)return null;let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},fmt=s=>s?pd(s).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'—',N=n=>'₦'+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)db={students:x.students||[],lessons:x.lessons||[],payments:x.payments||[],topics:x.topics||[],topicFavourites:x.topicFavourites||[],topicHistory:x.topicHistory||[],assignments:x.assignments||[]}}catch(e){}}
+function addM(d,n){let f=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();return new Date(f.getFullYear(),f.getMonth(),Math.min(d.getDate(),last))}
+function cycle(s){let start=pd(s.startDate),i=0;while(addM(start,i+1)<=today()&&i<1200)i++;return {start:addM(start,i),due:addM(start,i+1)}}
+function paidThis(s){let c=cycle(s);return db.payments.filter(p=>p.studentId===s.id&&pd(p.date)>=c.start&&pd(p.date)<c.due).reduce((a,p)=>a+Number(p.amount),0)}
+function bal(s){return Math.max(0,Number(s.monthlyFee)-paidThis(s))}function status(s){if(bal(s)<=.009)return'Paid';return today()>cycle(s).due?'Overdue':'Pending'}function rate(s){return Number(s.monthlyFee)/(Number(s.lessonsPerWeek)*4.33||1)}
+function active(){return db.students.filter(s=>s.active!==false)}function earned(id){return db.lessons.filter(l=>l.status==='Completed'&&(!id||l.studentId===id)).reduce((a,l)=>a+Number(l.earned||0),0)}
+function badge(x){return `<span class="badge ${x}">${x}</span>`}function card(a,b,c,cl=''){return `<div class="metric ${cl}"><div class="label">${a}</div><strong>${b}</strong><span class="muted">${c}</span></div>`}
+function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('p-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('title').textContent=({dashboard:'Dashboard',students:'Students',lessons:'Lesson register',payments:'Payments',reports:'Earnings & Reports',study:'Study Assistant',settings:'Backup & Settings'})[p];renderAll();if(p==='study')initStudy()}document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function studentRows(arr){if(!arr.length)return'<div class="empty">No student records yet. Add your first student.</div>';return `<div class="tablewrap"><table><thead><tr><th>Student</th><th>Parent / phone</th><th>Monthly fee</th><th>Next due</th><th>Balance</th><th>Status</th></tr></thead><tbody>${arr.map(s=>`<tr><td><span class="name" onclick="profile('${s.id}')">${esc(s.name)}</span></td><td>${esc(s.parent)}<br>${esc(s.phone)}</td><td>${N(s.monthlyFee)}</td><td>${fmt(ds(cycle(s).due))}</td><td>${N(bal(s))}</td><td>${badge(s.active===false?'Inactive':status(s))}</td></tr>`).join('')}</tbody></table></div>`}
+function renderDash(){let a=active(),soon=a.filter(s=>bal(s)>0&&(cycle(s).due-today())/86400000>=0&&(cycle(s).due-today())/86400000<=7),late=a.filter(s=>status(s)==='Overdue'),expected=a.reduce((x,s)=>x+Number(s.monthlyFee),0),out=a.reduce((x,s)=>x+bal(s),0),received=db.payments.reduce((x,p)=>x+Number(p.amount),0);$('dashCards').innerHTML=card('Active students',a.length,'Currently teaching')+card('Expected monthly income',N(expected),'Total monthly fees')+card('Payments received',N(received),'All-time receipts','green')+card('Outstanding payments',N(out),'Current cycle','red')+card('Due within 7 days',soon.length,'Approaching deadlines','orange')+card('Overdue students',late.length,'Payment past due','red')+card('Accumulated earnings',N(earned()),'Completed lessons only','green');let rem=[...late.map(s=>[s,'Overdue']),...soon.map(s=>[s,'Due soon'])];$('alertCount').textContent=rem.length+' alerts';$('reminders').innerHTML=rem.length?rem.map(([s,t])=>`<div class="reminder"><div><b>${esc(s.name)}</b><br><span class="muted">${t} · ${fmt(ds(cycle(s).due))}</span></div><div><b>${N(bal(s))}</b> <button class="secondary small" onclick="profile('${s.id}')">View</button> <button class="secondary small" onclick="whatsapp('${s.id}','reminder')">WhatsApp</button></div></div>`).join(''):'<div class="empty">No approaching or overdue payments.</div>';let months=lastMonths(6);$('dashChart').innerHTML=chart(months.map(m=>[m.label,earnedMonth(m.y,m.m)]));$('dashStudents').innerHTML=studentRows(a.slice(0,8))}
+function renderStudents(){let q=($('studentSearch')?.value||'').toLowerCase(),f=$('studentFilter')?.value||'all';let arr=db.students.filter(s=>(f==='all'||(f==='active'?s.active!==false:s.active===false))&&[s.name,s.parent,s.phone].some(v=>String(v).toLowerCase().includes(q)));$('studentsTable').innerHTML=arr.length?`<div class="tablewrap"><table><thead><tr><th>Student</th><th>Monthly fee</th><th>Lessons/week</th><th>Next due</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody>${arr.map(s=>`<tr><td><span class="name" onclick="profile('${s.id}')">${esc(s.name)}</span><br><small>${fmt(s.startDate)} joined</small></td><td>${N(s.monthlyFee)}</td><td>${s.lessonsPerWeek} · ${(s.days||[]).map(x=>x.slice(0,3)).join(', ')}</td><td>${fmt(ds(cycle(s).due))}</td><td>${N(bal(s))}</td><td>${badge(s.active===false?'Inactive':status(s))}</td><td><div class="actions"><button class="secondary small" onclick="profile('${s.id}')">Profile</button><button class="secondary small" onclick="whatsapp('${s.id}','reminder')">WhatsApp</button><button class="secondary small" onclick="studentForm('${s.id}')">Edit</button><button class="danger small" onclick="delStudent('${s.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching records.</div>'}
+function studentForm(id){$('studentForm').reset();$('sid').value='';$('studentModalTitle').textContent=id?'Edit student':'Add student';$('sstart').value=ds(today());$('dayChoices').innerHTML=DAYS.map(d=>`<label><input type="checkbox" name="teachday" value="${d}"> ${d.slice(0,3)}</label>`).join('');if(id){let s=db.students.find(x=>x.id===id);$('sid').value=id;$('sname').value=s.name;$('sparent').value=s.parent;$('sphone').value=s.phone;$('saddress').value=s.address||'';$('sstart').value=s.startDate;$('sfee').value=s.monthlyFee;$('sfreq').value=s.lessonsPerWeek;$('sactive').value=String(s.active!==false);$('snote').value=s.note||'';document.querySelectorAll('[name=teachday]').forEach(c=>c.checked=(s.days||[]).includes(c.value))}$('studentModal').classList.add('show')}
+$('studentForm').onsubmit=e=>{e.preventDefault();let days=[...document.querySelectorAll('[name=teachday]:checked')].map(x=>x.value),freq=+$('sfreq').value;if(!days.length)return alert('Select at least one teaching day.');if(days.length<freq&&!confirm('You selected fewer teaching days than lessons per week. Save anyway?'))return;let id=$('sid').value||uid(),s={id,name:$('sname').value.trim(),parent:$('sparent').value.trim(),phone:$('sphone').value.trim(),address:$('saddress').value.trim(),startDate:$('sstart').value,monthlyFee:+$('sfee').value,lessonsPerWeek:freq,days,active:$('sactive').value==='true',note:$('snote').value};let old=db.students.find(x=>x.id===id);if(old)Object.assign(old,s);else db.students.push(s);save();closeM('studentModal');renderAll();alert('Student saved successfully.')};
+function delStudent(id){let s=db.students.find(x=>x.id===id);if(!confirm(`Delete ${s.name} and all their lesson and payment history?`))return;db.students=db.students.filter(x=>x.id!==id);db.lessons=db.lessons.filter(x=>x.studentId!==id);db.payments=db.payments.filter(x=>x.studentId!==id);save();renderAll()}
+function profile(id){let s=db.students.find(x=>x.id===id),ls=db.lessons.filter(x=>x.studentId===id).sort((a,b)=>b.date.localeCompare(a.date)),ps=db.payments.filter(x=>x.studentId===id).sort((a,b)=>b.date.localeCompare(a.date)),c=cycle(s);$('profileTitle').textContent=s.name;$('profileContent').innerHTML=`<div class="stats">${[['Monthly fee',N(s.monthlyFee)],['Per lesson',N(rate(s))],['Earned to date',N(earned(id))],['Lessons completed',ls.filter(x=>x.status==='Completed').length],['Current balance',N(bal(s))],['Next payment due',fmt(ds(c.due))]].map(([a,b])=>`<div class="stat"><small>${a}</small><b>${b}</b></div>`).join('')}</div><div class="panel"><h2>Student information</h2><p class="muted">Parent: <b>${esc(s.parent)}</b> · Phone: <b>${esc(s.phone)}</b><br>Joined: ${fmt(s.startDate)}<br>Schedule: ${(s.days||[]).join(', ')} · ${s.lessonsPerWeek} lessons/week<br>Current cycle: ${fmt(ds(c.start))} – ${fmt(ds(c.due))}<br>Status: ${badge(s.active===false?'Inactive':status(s))}<br>Note: ${esc(s.note||'—')}</p><div class="actions"><button class="primary small" onclick="closeM('profileModal');studentForm('${id}')">Edit</button><button class="secondary small" onclick="closeM('profileModal');page('payments');$('payStudent').value='${id}'">Record payment</button><button class="secondary small" onclick="closeM('profileModal');lessonForm(null,'${id}')">Add lesson</button><button class="secondary small" onclick="whatsapp('${id}','reminder')">Payment reminder</button><button class="secondary small" onclick="whatsapp('${id}','lesson')">Lesson reminder</button></div></div><div class="panel"><h2>Payment history</h2>${ps.length?table(['Date','Amount','Method','Note'],ps.map(p=>[fmt(p.date),N(p.amount),esc(p.method),esc(p.note||'—')])):'<div class="empty">No payments recorded.</div>'}</div><div class="panel"><h2>Lesson history</h2>${ls.length?table(['Date','Status','Earned'],ls.map(l=>[fmt(l.date),badge(l.status),l.status==='Completed'?N(l.earned):'—'])):'<div class="empty">No lessons recorded.</div>'}</div>`;$('profileModal').classList.add('show')}
+function table(head,rows){return `<div class="tablewrap"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function selects(){let opts=db.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('payStudent').innerHTML=opts||'<option value="">Add a student first</option>';$('lstudent').innerHTML=opts||'<option value="">Add a student first</option>';$('lessonStudentFilter').innerHTML='<option value="all">All students</option>'+opts}
+function lessonForm(id,studentId){$('lessonForm').reset();$('lid').value='';$('ldate').value=ds(today());$('lessonModalTitle').textContent=id?'Edit lesson':'Add lesson';selects();if(studentId)$('lstudent').value=studentId;if(id){let l=db.lessons.find(x=>x.id===id);$('lid').value=id;$('lstudent').value=l.studentId;$('ldate').value=l.date;$('ltime').value=l.time||'';$('lsubject').value=l.subject||'';$('lstatus').value=l.status;$('lnote').value=l.note||''}rateInfo();$('lstudent').onchange=rateInfo;$('lessonModal').classList.add('show')}
+function rateInfo(){let s=db.students.find(x=>x.id===$('lstudent').value);$('lessonRateInfo').textContent=s?`If completed, this lesson earns ${N(rate(s))} (${N(s.monthlyFee)} ÷ (${s.lessonsPerWeek} × 4.33)).`:'Only completed lessons earn income.'}
+$('lessonForm').onsubmit=e=>{e.preventDefault();let s=db.students.find(x=>x.id===$('lstudent').value);if(!s)return alert('Add a student first.');let id=$('lid').value||uid(),st=$('lstatus').value,l={id,studentId:s.id,date:$('ldate').value,time:$('ltime').value,subject:$('lsubject').value.trim(),status:st,note:$('lnote').value,earned:st==='Completed'?rate(s):0},old=db.lessons.find(x=>x.id===id);if(old)Object.assign(old,l);else db.lessons.push(l);save();closeM('lessonModal');renderAll()};
+function renderLessons(){let f=$('lessonStudentFilter')?.value||'all',st=$('lessonStatusFilter')?.value||'all',arr=db.lessons.filter(l=>(f==='all'||l.studentId===f)&&(st==='all'||l.status===st)).sort((a,b)=>b.date.localeCompare(a.date));$('lessonsTable').innerHTML=arr.length?table(['Student','Date / Time','Subject','Status','Earned','Note','Actions'],arr.map(l=>[esc(db.students.find(s=>s.id===l.studentId)?.name||'Unknown'),fmt(l.date)+(l.time?' · '+esc(l.time):''),esc(l.subject||'—'),badge(l.status),l.status==='Completed'?N(l.earned):'—',esc(l.note||'—'),`<button class="secondary small" onclick="lessonForm('${l.id}')">Edit</button> <button class="danger small" onclick="delLesson('${l.id}')">Delete</button>`])):'<div class="empty">No lessons yet. Add a lesson to begin.</div>'}
+function delLesson(id){if(!confirm('Delete this lesson?'))return;db.lessons=db.lessons.filter(x=>x.id!==id);save();renderAll()}
+$('paymentForm').onsubmit=e=>{e.preventDefault();let s=db.students.find(x=>x.id===$('payStudent').value),amt=+$('payAmount').value;if(!s||amt<=0)return alert('Select a student and enter a valid payment.');let payment={id:uid(),studentId:s.id,amount:amt,date:$('payDate').value,method:$('payMethod').value,note:$('payNote').value};db.payments.push(payment);save();$('payAmount').value='';$('payNote').value='';renderAll();let message=`Payment saved for ${s.name}. Amount received: ${N(amt)}. Current balance: ${N(bal(s))}.`;if(confirm(message+'\n\nWould you like to send a WhatsApp payment confirmation to the parent now?'))whatsapp(s.id,'confirmation',amt);};
+function renderPayments(){let a=active(),out=a.reduce((x,s)=>x+bal(s),0),thisMonth=db.payments.filter(p=>pd(p.date).getMonth()===today().getMonth()&&pd(p.date).getFullYear()===today().getFullYear()).reduce((x,p)=>x+p.amount,0);$('paymentCards').innerHTML=card('All payments received',N(db.payments.reduce((x,p)=>x+p.amount,0)),'All-time','green')+card('Outstanding',N(out),'Current cycle','red')+card('Received this month',N(thisMonth),'Calendar month','green')+card('Overdue accounts',a.filter(s=>status(s)==='Overdue').length,'Active students','orange');let q=($('paymentSearch')?.value||'').toLowerCase(),arr=db.payments.filter(p=>(db.students.find(s=>s.id===p.studentId)?.name||'').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));$('paymentsTable').innerHTML=arr.length?table(['Date','Student','Amount','Method','Note',''],arr.map(p=>[fmt(p.date),esc(db.students.find(s=>s.id===p.studentId)?.name||'Unknown'),N(p.amount),esc(p.method),esc(p.note||'—'),`<button class="secondary small" onclick="editPayment('${p.id}')">Edit</button> <button class="danger small" onclick="delPayment('${p.id}')">Delete</button>`])):'<div class="empty">No payments recorded yet.</div>'}
+function editPayment(id){let p=db.payments.find(x=>x.id===id);if(!p)return;let amt=prompt('Edit payment amount (₦):',p.amount);if(amt===null)return;if(!Number.isFinite(Number(amt))||Number(amt)<=0)return alert('Enter a valid positive amount.');let date=prompt('Edit payment date (YYYY-MM-DD):',p.date);if(date===null)return;if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))return alert('Use YYYY-MM-DD for the date.');let method=prompt('Payment method:',p.method||'Cash');if(method===null)return;let note=prompt('Payment note / reference:',p.note||'');if(note===null)return;Object.assign(p,{amount:Number(amt),date,method,note});save();renderAll();alert('Payment updated.');}
+function delPayment(id){if(!confirm('Delete payment? Balance will be recalculated.'))return;db.payments=db.payments.filter(p=>p.id!==id);save();renderAll()}
+function phoneForWhatsApp(raw){let p=String(raw||'').replace(/[^0-9]/g,'');if(p.startsWith('0'))p='234'+p.slice(1);else if(p.startsWith('234')){}else if(p.length===10)p='234'+p;return p;}
+function whatsapp(id,type='reminder',amount=0){let s=db.students.find(x=>x.id===id);if(!s)return alert('Student record not found.');let phone=phoneForWhatsApp(s.phone);if(phone.length<12||phone.length>13)return alert('Please edit this student and enter a valid Nigerian parent/guardian phone number, including the correct digits.');let balance=bal(s),due=fmt(ds(cycle(s).due)),msg='';if(type==='confirmation'){msg=`Good day ${s.parent}.\n\nThis is to confirm that Vanessa has received your payment of ${N(amount)} for ${s.name}’s home lessons.\nCurrent outstanding balance: ${N(balance)}.\n\nThank you for your payment.\n\nVanessa\nHome Tutor`;}else if(type==='lesson'){msg=`Good day ${s.parent}.\n\nThis is a friendly lesson reminder from Vanessa. ${s.name}’s home lesson is scheduled for the agreed teaching time.\n\nPlease let me know if there are any changes.\n\nThank you.\nVanessa\nHome Tutor`;}else{let state=status(s);msg=`Good day ${s.parent}.\n\nThis is a friendly payment reminder from Vanessa, your child’s home lesson tutor.\n\nStudent: ${s.name}\nMonthly lesson fee: ${N(s.monthlyFee)}\nAmount outstanding: ${N(balance)}\nPayment due date: ${due}\nPayment status: ${state}\n\nKindly make payment at your convenience. If you have already paid, please disregard this reminder.\n\nThank you for your cooperation.\nVanessa\nHome Tutor`;}msg=prompt('Review or edit the WhatsApp message before opening WhatsApp:',msg);if(msg===null)return;let url='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);window.open(url,'_blank','noopener');}
+function lastMonths(n){let t=today(),a=[];for(let i=n-1;i>=0;i--){let d=new Date(t.getFullYear(),t.getMonth()-i,1);a.push({y:d.getFullYear(),m:d.getMonth(),label:d.toLocaleDateString('en-NG',{month:'short'})})}return a}
+function earnedMonth(y,m){return db.lessons.filter(l=>l.status==='Completed'&&pd(l.date).getFullYear()===y&&pd(l.date).getMonth()===m).reduce((a,l)=>a+l.earned,0)}
+function chart(arr){let max=Math.max(1,...arr.map(x=>x[1]));return arr.map(([label,val])=>`<div class="bar"><span>${label}</span><div class="track"><div class="fill" style="width:${val/max*100}%"></div></div><b style="text-align:right">${N(val)}</b></div>`).join('')}
+function renderReports(){let all=earned(),month=earnedMonth(today().getFullYear(),today().getMonth()),done=db.lessons.filter(l=>l.status==='Completed').length;$('reportCards').innerHTML=card('Accumulated earnings',N(all),'Completed lessons','green')+card('Earned this month',N(month),'Calendar month','green')+card('Lessons completed',done,'All students')+card('All payments',N(db.payments.reduce((a,p)=>a+p.amount,0)),'All-time receipts');let ms=lastMonths(6);$('earningsChart').innerHTML=chart(ms.map(m=>[m.label,earnedMonth(m.y,m.m)]));let a=active();$('incomeSummary').innerHTML=[['Expected monthly income',N(a.reduce((x,s)=>x+s.monthlyFee,0))],['Received all time',N(db.payments.reduce((x,p)=>x+p.amount,0))],['Outstanding now',N(a.reduce((x,s)=>x+bal(s),0))],['Active students',a.length]].map(([x,y])=>`<div class="reminder">${x}<b>${y}</b></div>`).join('');let rows=db.lessons.filter(l=>l.status==='Completed').sort((a,b)=>b.date.localeCompare(a.date));$('earningsTable').innerHTML=rows.length?table(['Date','Student','Amount earned'],rows.map(l=>[fmt(l.date),esc(db.students.find(s=>s.id===l.studentId)?.name||'Unknown'),N(l.earned)])):'<div class="empty">No completed lessons.</div>'}
+function printReport(){let w=window.open('','_blank');if(!w)return alert('Allow pop-ups to print.');w.document.write(`<html><head><title>Earnings report</title></head><body style="font-family:Arial;padding:25px"><h1>Vanessa’s TutorNest</h1><h2>Home Lesson Earnings Report</h2><p>${fmt(ds(today()))}</p>${$('reportCards').innerText}<h2>Completed lessons</h2>${$('earningsTable').innerHTML}</body></html>`);w.document.close();w.print()}
+function backup(){let blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='home-lesson-backup-'+ds(today())+'.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.students)||!Array.isArray(x.lessons)||!Array.isArray(x.payments))throw 0;if(!confirm('Replace current records with this backup?'))return;db={students:x.students,lessons:x.lessons,payments:x.payments,topics:x.topics||[],topicFavourites:x.topicFavourites||[],topicHistory:x.topicHistory||[],assignments:x.assignments||[]};save();renderAll();alert('Backup restored.')}catch(_){alert('Invalid backup file.')}e.target.value=''};r.readAsText(f)}
+function clearData(){if(confirm('Delete ALL students, payments and lessons? This cannot be undone.')&&confirm('Final confirmation: erase all data?')){db={students:[],lessons:[],payments:[],topics:[],topicFavourites:[],topicHistory:[],assignments:[]};save();renderAll()}}
+function closeM(id){$(id).classList.remove('show')}document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeM(m.id)}));
 
-/* MISS VANESSA'S CURRICULUM TOPIC LIBRARY */
-
-const curriculumTopics = [
-
-{
-level:"JSS 2",
-subject:"Mathematics",
-topic:"Ratio",
-explanation:"Ratio is a mathematical comparison between two or more quantities of the same kind. It shows how much of one quantity there is compared with another.",
-examples:[
-"Example 1: If there are 4 boys and 6 girls, the ratio of boys to girls is 4:6.",
-"Divide both numbers by 2. The simplified ratio is 2:3.",
-"Example 2: Divide ₦500 between two people in the ratio 2:3. Total parts = 5. First person receives ₦200 and second person receives ₦300."
-],
-classwork:[
-"1. Simplify 8:12.",
-"2. Express 15 boys to 10 girls in its simplest form.",
-"3. Divide ₦600 in the ratio 2:4."
-],
-assignment:[
-"1. Simplify 18:24.",
-"2. Divide 900 in the ratio 4:5.",
-"3. The ratio of red balls to blue balls is 3:7. If there are 30 red balls, how many blue balls are there?"
-],
-answers:[
-"1. 2:3",
-"2. 400",
-"3. 70 blue balls"
-]
-},
-
-{
-level:"SS 1",
-subject:"Mathematics",
-topic:"Simultaneous Equations",
-explanation:"Simultaneous equations are two or more equations containing unknown quantities that must be solved together. The solution must satisfy all the equations.",
-examples:[
-"Example: x + y = 10",
-"2x + y = 14",
-"Subtract the first equation from the second:",
-"2x + y - (x + y) = 14 - 10",
-"x = 4",
-"Substitute x = 4 into x + y = 10.",
-"4 + y = 10, therefore y = 6.",
-"The answer is x = 4 and y = 6."
-],
-classwork:[
-"1. Solve x + y = 8 and x - y = 2.",
-"2. Solve 2x + y = 11 and x + y = 7."
-],
-assignment:[
-"1. Solve x + y = 12 and x - y = 4.",
-"2. Solve 3x + y = 13 and x + y = 7."
-],
-answers:[
-"1. x = 5, y = 3",
-"2. x = 4, y = 3"
-]
-},
-
-{
-level:"Primary 4",
-subject:"Mathematics",
-topic:"Fractions",
-explanation:"A fraction represents part of a whole. It has a numerator (top number) and a denominator (bottom number). The denominator shows the number of equal parts while the numerator shows the number of parts selected.",
-examples:[
-"1/2 means one part out of two equal parts.",
-"2/4 means two parts out of four equal parts.",
-"2/4 can be simplified to 1/2 by dividing both numbers by 2."
-],
-classwork:[
-"1. Identify the numerator in 3/5.",
-"2. Identify the denominator in 4/7.",
-"3. Simplify 2/6."
-],
-assignment:[
-"1. Simplify 4/8.",
-"2. Write a fraction representing three parts out of five.",
-"3. Add 1/4 + 2/4."
-],
-answers:[
-"1. 4",
-"2. 3/5",
-"3. 3/4"
-]
-},
-
-{
-level:"Primary 3",
-subject:"Basic Science",
-topic:"Living and Non-Living Things",
-explanation:"Living things are things that have life. They grow, breathe, reproduce and need food or nutrients. Non-living things do not carry out these life processes.",
-examples:[
-"Living things: humans, goats, birds and plants.",
-"Non-living things: stones, chairs, tables and pencils.",
-"Plants are living things because they grow and need water and sunlight."
-],
-classwork:[
-"1. Mention three living things.",
-"2. Mention three non-living things.",
-"3. Why is a plant called a living thing?"
-],
-assignment:[
-"1. Draw two living things.",
-"2. List five non-living things in your classroom.",
-"3. State two differences between living and non-living things."
-],
-answers:[
-"1. Examples: humans, goats and plants.",
-"2. Examples: stones, chairs and pencils.",
-"3. Plants grow and carry out life processes."
-]
-},
-
-{
-level:"SS 1",
-subject:"Biology",
-topic:"Photosynthesis",
-explanation:"Photosynthesis is the process by which green plants manufacture their food using sunlight, carbon dioxide and water in the presence of chlorophyll. Oxygen is released during the process.",
-examples:[
-"Plants absorb water through their roots.",
-"Carbon dioxide enters through the stomata.",
-"Chlorophyll traps light energy from the sun.",
-"The plant uses this energy to manufacture glucose."
-],
-classwork:[
-"1. Define photosynthesis.",
-"2. State four requirements for photosynthesis.",
-"3. What is the function of chlorophyll?"
-],
-assignment:[
-"1. Write the word equation for photosynthesis.",
-"2. Explain two reasons photosynthesis is important.",
-"3. State the role of stomata."
-],
-answers:[
-"1. Photosynthesis is the process by which green plants manufacture food using light energy.",
-"2. Sunlight, water, carbon dioxide and chlorophyll.",
-"3. Chlorophyll absorbs light energy."
-]
-},
-
-{
-level:"SS 1",
-subject:"Chemistry",
-topic:"Atomic Structure",
-explanation:"An atom is the smallest unit of an element that retains its chemical properties. It contains a nucleus made up of protons and neutrons, with electrons occupying regions around the nucleus.",
-examples:[
-"Protons have a positive charge.",
-"Electrons have a negative charge.",
-"Neutrons have no electrical charge.",
-"In a neutral atom, the number of protons equals the number of electrons."
-],
-classwork:[
-"1. Name the three main subatomic particles.",
-"2. Which particle has a negative charge?",
-"3. Where are protons found?"
-],
-assignment:[
-"1. Define an atom.",
-"2. Explain the difference between protons and neutrons.",
-"3. An atom has 11 protons. How many electrons does it have if it is neutral?"
-],
-answers:[
-"1. Protons, neutrons and electrons.",
-"2. Protons are positive while neutrons have no charge.",
-"3. 11 electrons."
-]
-},
-
-{
-level:"JSS 1",
-subject:"English Studies",
-topic:"Parts of Speech",
-explanation:"Parts of speech are groups of words classified according to the work they perform in a sentence. The main groups include nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions and interjections.",
-examples:[
-"A noun names a person, place or thing: teacher, Lagos, book.",
-"A verb expresses an action: run, eat, write.",
-"An adjective describes a noun: beautiful, tall, clever.",
-"An adverb describes a verb or another word: quickly, slowly."
-],
-classwork:[
-"1. Identify the noun in: The boy reads a book.",
-"2. Identify the verb in: Mary sings beautifully.",
-"3. Give two examples of adjectives."
-],
-assignment:[
-"1. List five nouns.",
-"2. Write five action verbs.",
-"3. Construct three sentences using adjectives."
-],
-answers:[
-"1. Boy and book.",
-"2. Sings.",
-"3. Examples: tall, beautiful."
-]
-},
-
-{
-level:"JSS 1",
-subject:"History",
-topic:"Meaning of History",
-explanation:"History is the study of past events, people and societies. It helps us understand how people lived, how communities developed and how past events influence the present.",
-examples:[
-"Studying ancient Nigerian kingdoms.",
-"Learning about the Benin Kingdom.",
-"Studying the Nok civilisation.",
-"Learning about Nigeria's independence in 1960."
-],
-classwork:[
-"1. Define history.",
-"2. State two reasons for studying history.",
-"3. Mention one ancient Nigerian civilisation."
-],
-assignment:[
-"1. Explain three importance of history.",
-"2. Write about one historical kingdom in Nigeria.",
-"3. State two sources of historical information."
-],
-answers:[
-"1. History is the study of past events.",
-"2. It helps us understand our past and preserve our heritage.",
-"3. Nok civilisation or Benin Kingdom."
-]
-},
-
-{
-level:"SS 2",
-subject:"Government",
-topic:"Democracy",
-explanation:"Democracy is a system of government in which political power belongs to the people. Citizens exercise this power directly or through representatives elected in free and fair elections.",
-examples:[
-"Nigerians elect representatives through elections.",
-"Citizens have the right to vote.",
-"Political parties compete for public offices."
-],
-classwork:[
-"1. Define democracy.",
-"2. State three features of democracy.",
-"3. Explain the importance of elections."
-],
-assignment:[
-"1. Discuss four advantages of democracy.",
-"2. State three differences between democracy and dictatorship.",
-"3. Explain the meaning of universal adult suffrage."
-],
-answers:[
-"1. A system of government in which power belongs to the people.",
-"2. Elections, political participation and protection of rights.",
-"3. Elections allow citizens to choose their leaders."
-]
-}
-
+const SCHOOL_CLASSES=['Pre-KG 1','Pre-KG 2','KG 1','KG 2','KG 3','Primary 1','Primary 2','Primary 3','Primary 4','Primary 5','Primary 6','JSS 1','JSS 2','JSS 3','SS 1','SS 2','SS 3'];
+const SUBJECTS_EARLY=['Early Literacy','Numeracy','Basic Science','Social Skills','Creative Arts'];
+const SUBJECTS_PRIMARY=['Mathematics','English Language','Basic Science','Basic Technology','Social Studies','Civic Education','History','Computer Studies / ICT','Agricultural Science','Business Studies','Home Economics','Physical and Health Education','Christian Religious Studies','Islamic Religious Studies','French','Yoruba','Igbo','Hausa'];
+const SUBJECTS_JUNIOR=['Mathematics','English Language','Basic Science','Basic Technology','Social Studies','Civic Education','History','Computer Studies / ICT','Agricultural Science','Business Studies','Home Economics','Physical and Health Education','Christian Religious Studies','Islamic Religious Studies','French','Yoruba','Igbo','Hausa'];
+const SUBJECTS_SENIOR=['Mathematics','English Language','Biology','Chemistry','Physics','Economics','Government','Literature in English','Commerce','Financial Accounting','Further Mathematics','Geography','Agricultural Science','Computer Studies / ICT','Christian Religious Studies','Islamic Religious Studies','French'];
+const STARTER_TOPICS=[
+{level:'Primary 2',subject:'Mathematics',title:'Addition',term:'First Term',intro:'Addition means putting two or more numbers together to find the total.',explanation:'Start with the first number and count forward by the second number. You can also group objects and count them all.',points:'The plus sign (+) means add. The answer is called the sum.',examples:'Example: 12 + 5 = 17. Count 5 steps after 12: 13, 14, 15, 16, 17.',classwork:'1. 7 + 4 = ?\\n2. 13 + 6 = ?\\n3. 20 + 8 = ?',assignment:'1. 15 + 5 = ?\\n2. Ada has 6 pencils and gets 4 more. How many pencils does she have?',answers:'Classwork: 11, 19, 28. Assignment: 20; 10 pencils.'},
+{level:'Primary 4',subject:'Mathematics',title:'Fractions',term:'Second Term',intro:'A fraction shows equal parts of a whole.',explanation:'The numerator is the top number and tells how many parts are being considered. The denominator is the bottom number and tells how many equal parts make the whole.',points:'In 3/4, 3 is the numerator and 4 is the denominator. Parts must be equal.',examples:'If a pizza is cut into 4 equal slices and you eat 1, you ate 1/4.',classwork:'1. Identify the numerator in 2/5.\\n2. What does the denominator tell us?',assignment:'Draw a shape and shade 3/4 of it. Write a fraction for 2 parts out of 6.',answers:'1. 2. 2. The number of equal parts in the whole. Second answer: 2/6.'},
+{level:'JSS 1',subject:'Mathematics',title:'Ratio',term:'First Term',intro:'A ratio compares two quantities using division.',explanation:'Write quantities in the same units, then place them in the same order as the comparison. For example, 2 red balls and 3 blue balls gives a red-to-blue ratio of 2:3.',points:'Ratios can be simplified by dividing both terms by their highest common factor. Keep the order clear.',examples:'Simplify 6:9. Divide both numbers by 3. The ratio becomes 2:3.',classwork:'1. Simplify 8:12.\\n2. Write the ratio of 4 girls to 7 boys.',assignment:'1. Simplify 15:20.\\n2. A basket has 6 oranges and 2 mangoes. Find oranges:mangoes.',answers:'Classwork: 2:3; 4:7. Assignment: 3:4; 3:1.'},
+{level:'JSS 2',subject:'Mathematics',title:'Simultaneous Equations',term:'Second Term',intro:'Simultaneous equations are two equations solved together to find values that satisfy both.',explanation:'Example: x + y = 7 and x − y = 1. Add the equations: 2x = 8, so x = 4. Substitute into x + y = 7: 4 + y = 7, so y = 3.',points:'A solution must satisfy both equations. Substitution and elimination are common methods.',examples:'For x + y = 7 and x − y = 1, the answer is x = 4, y = 3.',classwork:'1. x+y=10, x−y=2. Find x and y.',assignment:'Solve: x+y=12 and x−y=4.',answers:'Classwork: x=6, y=4. Assignment: x=8, y=4.'},
+{level:'Primary 2',subject:'English Language',title:'Nouns',term:'First Term',intro:'A noun is a naming word.',explanation:'Nouns name people, animals, places or things. Examples include teacher, goat, school and book.',points:'A proper noun names a particular person or place and usually begins with a capital letter.',examples:'Person: Musa. Place: Lagos. Animal: dog. Thing: pencil.',classwork:'1. Find the noun: The girl reads.\\n2. Name two things in your classroom.',assignment:'Write five nouns you can see at home.',answers:'1. girl. Other answers vary.'},
+{level:'Primary 3',subject:'Basic Science',title:'Living and Non-living Things',term:'First Term',intro:'Things around us can be living or non-living.',explanation:'Living things grow, need food or nutrients, respire and reproduce. Examples include people, plants and animals. Non-living things such as stones, chairs and pencils do not carry out these life processes.',points:'Some things move but are not alive, such as cars. Movement alone does not prove something is living.',examples:'A plant is living because it grows. A stone is non-living.',classwork:'1. Name two living things.\\n2. Is a chair living or non-living?',assignment:'List five living and five non-living things.',answers:'1. Answers vary. 2. Non-living.'},
+{level:'SS 1',subject:'Biology',title:'Photosynthesis',term:'First Term',intro:'Photosynthesis is the process by which green plants make food using light energy.',explanation:'Chlorophyll in leaves captures sunlight. The plant uses carbon dioxide from the air and water to make glucose, releasing oxygen. Light intensity, carbon dioxide availability and temperature can affect the rate.',points:'Word equation: carbon dioxide + water —(light and chlorophyll)→ glucose + oxygen.',examples:'A healthy green leaf exposed to sunlight can make starch during photosynthesis.',classwork:'1. Name the pigment that absorbs light.\\n2. Name two raw materials.',assignment:'Write the word equation for photosynthesis and explain the role of sunlight.',answers:'1. Chlorophyll. 2. Carbon dioxide and water.'},
+{level:'SS 1',subject:'Chemistry',title:'Acids and Bases',term:'Second Term',intro:'Acids and bases are groups of substances with different chemical properties.',explanation:'In aqueous solution, acids increase hydrogen-ion concentration while bases accept hydrogen ions or produce hydroxide ions depending on the model used. Indicators help distinguish them. Litmus turns red in acid and blue in alkaline solution.',points:'Neutralisation is a reaction between an acid and a base, usually producing salt and water.',examples:'Hydrochloric acid reacts with sodium hydroxide to form sodium chloride and water.',classwork:'1. What happens to blue litmus in acid?\\n2. Define neutralisation.',assignment:'Give two examples each of acids and bases, and state one safety rule.',answers:'1. It turns red. 2. Reaction of an acid with a base to form salt and water.'},
+{level:'JSS 3',subject:'Civic Education',title:'Democracy',term:'First Term',intro:'Democracy is a system of government in which citizens participate in choosing leaders and public decisions.',explanation:'People may participate by voting, discussing public issues, obeying lawful rules and holding leaders accountable. Fair elections, rule of law and respect for rights support democracy.',points:'Core ideas include participation, equality before the law, accountability and peaceful transfer of power.',examples:'Eligible citizens voting in an election is an example of democratic participation.',classwork:'1. Explain democracy in your own words.\\n2. State two features of democracy.',assignment:'Write three ways young people can contribute responsibly to their community.',answers:'Answers should mention citizen participation and features such as fair elections, rule of law or accountability.'},
+{level:'Primary 4',subject:'Computer Studies / ICT',title:'Parts of a Computer',term:'First Term',intro:'A computer has parts that help us enter, process, display and store information.',explanation:'The keyboard and mouse are input devices. The monitor displays output. The system unit contains important processing components. Speakers produce sound and a printer produces paper output.',points:'Input sends data in; output presents results; storage keeps data for later use.',examples:'Typing with a keyboard is input. Reading text on the monitor is output.',classwork:'1. Name two input devices.\\n2. What is a monitor used for?',assignment:'Draw and label four computer parts.',answers:'1. Keyboard and mouse. 2. It displays information.'},
+{level:'JSS 2',subject:'History',title:'Nigerian Independence',term:'Third Term',intro:'Nigeria became independent from British colonial rule on 1 October 1960.',explanation:'Nationalist movements, political organising and constitutional developments contributed to independence. Sir Abubakar Tafawa Balewa became the first Prime Minister of independent Nigeria, while Dr Nnamdi Azikiwe later became the first President under the republic.',points:'Independence Day is celebrated on 1 October. Historical accounts include contributions from many leaders and groups.',examples:'The raising of Nigeria’s national flag on 1 October 1960 marked independence.',classwork:'1. State Nigeria’s Independence Day.\\n2. Name the first Prime Minister.',assignment:'Write a short paragraph on why independence was important.',answers:'1. 1 October 1960. 2. Sir Abubakar Tafawa Balewa.'}
 ];
+function initStudy(){let c=$('topicClass');if(!c.options.length)c.innerHTML=SCHOOL_CLASSES.map(x=>`<option>${x}</option>`).join('');let pc=$('personalClass');if(!pc.options.length)pc.innerHTML=SCHOOL_CLASSES.map(x=>`<option>${x}</option>`).join('');topicSubjects();renderTopicLists();if(!$('personalTopicForm').dataset.bound){$('personalTopicForm').onsubmit=savePersonalTopic;$('personalTopicForm').dataset.bound='1';}}
+function subjectList(level){if(/Pre-KG|^KG/.test(level))return SUBJECTS_EARLY;if(/^Primary/.test(level))return SUBJECTS_PRIMARY;if(/^JSS/.test(level))return SUBJECTS_JUNIOR;return SUBJECTS_SENIOR}
+function topicSubjects(){let l=$('topicClass').value,old=$('topicSubject').value,arr=subjectList(l);$('topicSubject').innerHTML=arr.map(x=>`<option>${esc(x)}</option>`).join('');if(arr.includes(old))$('topicSubject').value=old}
+function allTopics(){return [...STARTER_TOPICS,...db.topics]}
+function searchTopic(){let level=$('topicClass').value,subject=$('topicSubject').value,q=$('topicQuery').value.trim().toLowerCase(),term=$('topicTerm').value;let found=allTopics().filter(t=>(!t.level||t.level===level)&&String(t.subject).toLowerCase()===subject.toLowerCase()&&(!term||term==='All terms'||t.term===term)&&(!q||(t.title+' '+t.intro+' '+t.explanation).toLowerCase().includes(q)));if(!found.length){$('topicResult').innerHTML=`<div class="notice"><b>Topic not in the built-in library yet.</b><br>You can add your own notes using “Add personal topic”. Live AI-generated explanations require an internet connection and a securely configured AI backend; this offline HTML file does not contain a live AI model or private API key.</div>`;return}showTopic(found[0])}
+function showTopic(t){let id=t.id||('starter-'+t.level+'-'+t.subject+'-'+t.title),fav=db.topicFavourites.includes(id),saved=db.topicHistory.filter(x=>x.id!==id);db.topicHistory=[{id,title:t.title,level:t.level,subject:t.subject,at:new Date().toISOString()},...saved].slice(0,12);save();$('topicResult').innerHTML=`<div class="panel"><div class="panelhead"><div><h2>${esc(t.title)}</h2><span class="muted">${esc(t.level)} · ${esc(t.subject)} · ${esc(t.term||'Term not specified')}</span></div><div class="actions"><button class="secondary small" onclick="toggleFavourite('${esc(id)}')">${fav?'★ Saved':'☆ Save topic'}</button>${t.id?`<button class="secondary small" onclick="editPersonalTopic('${t.id}')">Edit</button><button class="danger small" onclick="deletePersonalTopic('${t.id}')">Delete</button>`:''}</div></div><h3>Introduction</h3><p>${esc(t.intro||t.explanation||'')}</p><h3>Explanation</h3><p style="white-space:pre-wrap;line-height:1.7">${esc(t.explanation||'')}</p><h3>Important points</h3><p style="white-space:pre-wrap">${esc(t.points||'Review the explanation and examples.')}</p><h3>Examples</h3><p style="white-space:pre-wrap">${esc(t.examples||'Discuss an example with the learner.')}</p><h3>Classwork</h3><p style="white-space:pre-wrap">${esc(t.classwork||'Ask the learner to explain the topic in their own words.')}</p><h3>Assignment</h3><p style="white-space:pre-wrap">${esc(t.assignment||'Write three facts learned today.')}</p><button class="secondary small" onclick="toggleAnswers('${esc(id)}')">Reveal answers / marking guide</button><div id="answers-${safeId(id)}" style="display:none;white-space:pre-wrap;margin-top:10px">${esc(t.answers||'Tutor to prepare marking guide.')}</div><div class="notice">Starter learning content. Check lesson scope against the current school scheme of work and official curriculum.</div></div>`;renderTopicLists()}
+function safeId(s){return String(s).replace(/[^a-zA-Z0-9_-]/g,'_')}
+function toggleAnswers(id){let el=$('answers-'+safeId(id));if(el)el.style.display=el.style.display==='none'?'block':'none'}
+function toggleFavourite(id){db.topicFavourites=db.topicFavourites.includes(id)?db.topicFavourites.filter(x=>x!==id):[...db.topicFavourites,id];save();searchTopic();renderTopicLists()}
+function browseTopics(){let level=$('topicClass').value,subject=$('topicSubject').value,term=$('topicTerm').value,arr=allTopics().filter(t=>(!t.level||t.level===level)&&t.subject.toLowerCase()===subject.toLowerCase()&&(!term||term==='All terms'||t.term===term));$('topicResult').innerHTML=arr.length?`<div class="panel"><h2>Topics for ${esc(level)} · ${esc(subject)}</h2>${arr.map(t=>`<div class="reminder"><div><b>${esc(t.title)}</b><br><span class="muted">${esc(t.term||'')}</span></div><button class="secondary small" onclick="openTopicByTitle('${esc(t.title)}','${esc(t.subject)}','${esc(t.level||level)}')">Open</button></div>`).join('')}</div>`:'<div class="empty">No matching topics in the starter library yet. Add a personal topic to build your own library.</div>'}
+function openTopicByTitle(title,subject,level){let t=allTopics().find(x=>x.title===title&&x.subject===subject&&x.level===level);if(t)showTopic(t)}
+function topicById(id){return allTopics().find(t=>(t.id||('starter-'+t.level+'-'+t.subject+'-'+t.title))===id)}
+function renderTopicLists(){if(!$('topicFavourites'))return;let fav=db.topicFavourites.map(topicById).filter(Boolean),hist=db.topicHistory.map(h=>topicById(h.id)||h).filter(Boolean);$('topicFavourites').innerHTML=fav.length?fav.map(t=>`<div class="reminder"><span>${esc(t.title)}<br><small>${esc(t.level)} · ${esc(t.subject)}</small></span><button class="secondary small" onclick="openTopicByTitle('${esc(t.title)}','${esc(t.subject)}','${esc(t.level)}')">Open</button></div>`).join(''):'<div class="empty">No favourites saved.</div>';$('topicHistory').innerHTML=hist.length?hist.map(t=>`<div class="reminder"><span>${esc(t.title)}<br><small>${esc(t.level)} · ${esc(t.subject)}</small></span><button class="secondary small" onclick="openTopicByTitle('${esc(t.title)}','${esc(t.subject)}','${esc(t.level)}')">Open</button></div>`).join(''):'<div class="empty">No recently viewed topics.</div>'}
+function showTopicForm(){initStudy();$('personalTopicForm').reset();$('personalTopicId').value='';$('personalClass').value=$('topicClass').value;$('personalTopicPanel').style.display='block';$('personalTopicPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function hideTopicForm(){$('personalTopicPanel').style.display='none'}
+function savePersonalTopic(e){e.preventDefault();let id=$('personalTopicId').value||uid(),t={id,level:$('personalClass').value,subject:$('personalSubject').value.trim(),title:$('personalTitle').value.trim(),term:$('personalTerm').value,intro:$('personalExplanation').value.trim().slice(0,220),explanation:$('personalExplanation').value.trim(),points:$('personalPoints').value.trim(),classwork:$('personalClasswork').value.trim(),assignment:$('personalAssignment').value.trim(),answers:$('personalAnswers').value.trim(),examples:''};let i=db.topics.findIndex(x=>x.id===id);if(i>=0)db.topics[i]=t;else db.topics.push(t);save();hideTopicForm();$('topicClass').value=t.level;topicSubjects();$('topicSubject').value=subjectList(t.level).includes(t.subject)?t.subject:$('topicSubject').value;$('topicQuery').value=t.title;showTopic(t);alert('Personal topic saved.')}
+function editPersonalTopic(id){let t=db.topics.find(x=>x.id===id);if(!t)return;$('personalTopicId').value=t.id;$('personalClass').value=t.level;$('personalSubject').value=t.subject;$('personalTitle').value=t.title;$('personalTerm').value=t.term;$('personalExplanation').value=t.explanation;$('personalPoints').value=t.points||'';$('personalClasswork').value=t.classwork||'';$('personalAssignment').value=t.assignment||'';$('personalAnswers').value=t.answers||'';$('personalTopicPanel').style.display='block';$('personalTopicPanel').scrollIntoView({behavior:'smooth'})}
+function deletePersonalTopic(id){if(!confirm('Delete this personal topic?'))return;db.topics=db.topics.filter(t=>t.id!==id);db.topicFavourites=db.topicFavourites.filter(x=>x!==id);db.topicHistory=db.topicHistory.filter(x=>x.id!==id);save();renderTopicLists();browseTopics()}
+function printTopic(){let el=$('topicResult');if(!el||!el.innerText.trim())return alert('Search or open a topic first.');let w=window.open('','_blank');if(!w)return alert('Allow pop-ups to print.');w.document.write('<html><head><title>Study Topic</title><style>body{font:16px Arial;padding:30px;line-height:1.6;color:#10264a}h1,h2,h3{color:#2563eb}</style></head><body><h1>Vanessa’s TutorNest</h1>'+el.innerHTML+'</body></html>');w.document.close();w.focus();w.print()}
 
-function searchTopic(){
- let level=$('studyLevel').value;
- let subject=$('studySubject').value;
- let q=$('topicSearch').value.trim().toLowerCase();
-
- if(!q){
-  alert('Please enter a topic to search.');
-  return;
- }
-
- let results=curriculumTopics.filter(t=>
-  t.level===level &&
-  t.subject.toLowerCase()===subject.toLowerCase() &&
-  t.topic.toLowerCase().includes(q)
- );
-
- renderTopicResults(results);
-}
-
-function showAllTopics(){
- let level=$('studyLevel').value;
- let subject=$('studySubject').value;
-
- let results=curriculumTopics.filter(t=>
-  t.level===level &&
-  t.subject.toLowerCase()===subject.toLowerCase()
- );
-
- renderTopicResults(results);
-}
-
-function renderTopicResults(results){
- $('topicCount').textContent=results.length+' topics found';
-
- if(!results.length){
-  $('topicList').innerHTML=`
-  <div class="empty">
-  No matching lesson is currently in the offline topic library.
-
-  <p>Try another topic or check the official Nigerian curriculum for the selected class.</p>
-
-  <a href="https://www.nerdc.org.ng/CurriculumView.aspx" target="_blank" rel="noopener">View NERDC Curriculum</a>
-  </div>`;
-  return;
- }
-
- $('topicList').innerHTML=results.map((t,i)=>`
- <div class="reminder">
- <div>
- <b>${esc(t.topic)}</b><br>
- <span class="muted">${esc(t.level)} · ${esc(t.subject)}</span>
- </div>
- <button class="primary small" onclick="openTopic(${curriculumTopics.indexOf(t)})">Open Lesson</button>
- </div>
- `).join('');
-}
-
-function openTopic(index){
- let t=curriculumTopics[index];
- if(!t)return;
-
- $('lessonTopicTitle').textContent=t.topic+' - '+t.level;
-
- $('lessonContent').innerHTML=`
- <h3>Lesson Introduction</h3>
- <p>${esc(t.explanation)}</p>
-
- <h3>Examples and Worked Explanations</h3>
- ${t.examples.map(x=>`<div class="notice">${esc(x)}</div>`).join('')}
-
- <h3>Classwork</h3>
- <ol>${t.classwork.map(x=>`<li style="padding:7px">${esc(x)}</li>`).join('')}</ol>
-
- <h3>Homework Assignment</h3>
- <ol>${t.assignment.map(x=>`<li style="padding:7px">${esc(x)}</li>`).join('')}</ol>
-
- <details style="margin-top:18px;padding:12px;background:#f4f7fb;border-radius:9px">
- <summary style="cursor:pointer;font-weight:bold;color:#10264a">Teacher's Answer Guide</summary>
- <ol>${t.answers.map(x=>`<li style="padding:7px">${esc(x)}</li>`).join('')}</ol>
- </details>
- `;
-
- $('topicLesson').style.display='block';
- $('topicLesson').scrollIntoView({behavior:'smooth'});
-}
-
-function closeTopic(){
- $('topicLesson').style.display='none';
-}
+function renderAll(){selects();renderDash();renderStudents();renderLessons();renderPayments();renderReports()}
+$('today').textContent=today().toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('payDate').value=ds(today());load();renderAll();
+</script></body></html>
